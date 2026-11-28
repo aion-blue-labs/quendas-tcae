@@ -1,4 +1,5 @@
-const STORAGE_KEY = 'quendas_cris_v1';
+const STORAGE_KEY = 'quendas_tcae_v1';
+const LEGACY_STORAGE_KEY = 'quendas_cris_v1';
 
 const SHIFTS = {
   M:  { label: 'Mañá',    code: 'M', color: '#e7a1c3', ink: '#542038', hours: 7 },
@@ -29,7 +30,17 @@ let selectedShift = null;
 const months = ['xaneiro','febreiro','marzo','abril','maio','xuño','xullo','agosto','setembro','outubro','novembro','decembro'];
 
 function loadData() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) return JSON.parse(saved) || {};
+
+    const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (!legacy) return {};
+
+    const migrated = JSON.parse(legacy) || {};
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+    return migrated;
+  }
   catch { return {}; }
 }
 
