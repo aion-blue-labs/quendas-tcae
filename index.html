@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="gl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#116f78">
+  <meta name="description" content="Calendario persoal de quendas, sinxelo e privado.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>As miñas quendas</title>
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">CALENDARIO PERSOAL</p>
+      <h1>As miñas quendas</h1>
+    </div>
+    <button id="todayBtn" class="ghost-btn" type="button">Hoxe</button>
+  </header>
+
+  <main>
+    <section class="month-card" aria-label="Calendario mensual">
+      <div class="month-nav">
+        <button id="prevMonth" class="nav-btn" type="button" aria-label="Mes anterior">‹</button>
+        <button id="monthPicker" class="month-title" type="button">
+          <strong id="monthName"></strong>
+          <span id="yearName"></span>
+        </button>
+        <button id="nextMonth" class="nav-btn" type="button" aria-label="Mes seguinte">›</button>
+      </div>
+
+      <div class="weekdays" aria-hidden="true">
+        <span>L</span><span>M</span><span>M</span><span>X</span><span>V</span><span>S</span><span>D</span>
+      </div>
+      <div id="calendar" class="calendar-grid"></div>
+    </section>
+
+    <section class="picker-card" aria-label="Seleccionar quenda">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PARA MARCAR OS DÍAS</p>
+          <h2>Escolle unha quenda</h2>
+        </div>
+        <button id="clearSelection" class="link-btn" type="button">Cancelar</button>
+      </div>
+      <div id="shiftPalette" class="shift-palette"></div>
+      <p class="hint">Escolle unha quenda e toca os días. Toca de novo un día marcado para cambialo.</p>
+    </section>
+
+    <section class="summary-card" aria-label="Resumo do mes">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">RESUMO</p>
+          <h2 id="summaryMonth">Este mes</h2>
+        </div>
+        <div class="hours-pill"><strong id="totalHours">0</strong><span>horas</span></div>
+      </div>
+      <div id="summaryGrid" class="summary-grid"></div>
+      <button id="shareSummary" class="primary-btn" type="button">Compartir resumo</button>
+    </section>
+
+    <section class="data-card">
+      <details>
+        <summary>Copias e opcións</summary>
+        <p>Os datos gárdanse só neste dispositivo. Podes facer unha copia para non perdelos.</p>
+        <div class="data-actions">
+          <button id="exportBtn" class="secondary-btn" type="button">Gardar copia</button>
+          <label class="secondary-btn file-btn">Restaurar copia<input id="importInput" type="file" accept="application/json"></label>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <dialog id="dateDialog">
+    <form method="dialog">
+      <h2>Ir a un mes</h2>
+      <label>Mes <select id="dialogMonth"></select></label>
+      <label>Ano <input id="dialogYear" type="number" min="2020" max="2045" inputmode="numeric"></label>
+      <div class="dialog-actions">
+        <button value="cancel" class="secondary-btn">Cancelar</button>
+        <button id="goToDate" value="default" class="primary-btn">Ir</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

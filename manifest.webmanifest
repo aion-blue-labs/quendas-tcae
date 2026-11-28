@@ -1,0 +1,14 @@
+{
+  "name": "As miñas quendas",
+  "short_name": "Quendas",
+  "description": "Calendario persoal de quendas, sinxelo e privado.",
+  "lang": "gl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edf5f4",
+  "theme_color": "#116f78",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
