@@ -40,7 +40,7 @@ h2 { font-size: 1.15rem; letter-spacing: -.02em; }
 
 main { max-width: 720px; margin: 0 auto; padding: 0 12px calc(44px + env(safe-area-inset-bottom)); }
 
-.month-card, .picker-card, .summary-card, .data-card {
+.month-card, .picker-card, .summary-card, .data-card, .help-card {
   background: rgba(255,255,255,.96);
   border: 1px solid rgba(255,255,255,.8);
   box-shadow: var(--shadow);
@@ -87,7 +87,7 @@ main { max-width: 720px; margin: 0 auto; padding: 0 12px calc(44px + env(safe-ar
 .shift-code { font-size: clamp(1rem, 5.5vw, 1.5rem); font-weight: 900; line-height: 1; }
 .shift-label { font-size: clamp(.5rem, 2.2vw, .68rem); font-weight: 800; overflow: hidden; text-overflow: ellipsis; max-width: 100%; white-space: nowrap; }
 
-.picker-card, .summary-card, .data-card { padding: 18px; }
+.picker-card, .summary-card, .data-card, .help-card { padding: 18px; }
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
 .link-btn { color: var(--brand); font-weight: 800; padding: 8px; }
 .shift-palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
@@ -123,6 +123,9 @@ main { max-width: 720px; margin: 0 auto; padding: 0 12px calc(44px + env(safe-ar
 
 details summary { font-weight: 850; cursor: pointer; }
 details p { color: var(--muted); margin: 12px 0; font-size: .84rem; line-height: 1.45; }
+.help-steps { margin: 14px 0 12px; padding-left: 1.25rem; color: var(--muted); font-size: .84rem; line-height: 1.5; }
+.help-steps li + li { margin-top: 7px; }
+.privacy-note { background: #e6f3f2; border-radius: 14px; padding: 12px; color: var(--brand-dark); }
 .data-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 .file-btn input { display: none; }
 
